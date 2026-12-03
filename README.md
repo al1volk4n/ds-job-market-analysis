@@ -32,6 +32,20 @@ Real-world scraped job data contained structural and formatting anomalies that w
 ### Median Salary by Industry
 ![Median Salary by Industry](outputs/03_median_salary_by_industry.png)
 
+## Deep-Dive Analysis (v2): Confounders & Skill Stacks
+
+To move beyond surface-level averages, v2 introduces **headquarter/location segmentation**, **skill taxonomy normalization** (merging overlapping tags such as `amazon` → `aws`), and **seniority-controlled** skill stack comparisons:
+
+- **Geographic Confounding Explains the Work-Model Gap:** Across every work model, US-headquartered companies pay roughly **1.7x–3.8x** more than Non-US headquarters (e.g., On-site: **€157,774 vs. €94,299**; Hybrid: **€146,225 vs. €77,161**). Furthermore, the sharply lower median in `unknown` postings is driven by **job location**: top `unknown` cities are concentrated in India (Bengaluru, Hyderabad, Pune), Singapore, and London, whereas `on-site` roles cluster in high-cost US tech hubs (New York, Bay Area, Seattle).
+- **Missing Skills Are Not Random (MNAR / Selection Bias):** Postings with `No Skills Listed` command the highest median salary overall (**€156,187**, n=201) and within Senior roles (**€172,624**, n=109). Rather than low-quality records, empty skill arrays frequently correspond to senior/specialized roles using narrative descriptions instead of keyword checklists.
+- **Big Data Leads Listed Senior Stacks:** Controlling for seniority (`senior` only, n=630), **Big Data (`Spark/Scala`)** leads listed technical stacks at **€147,962** (n=66), outpacing `Core Only` (**€132,620**, n=180), `Cloud + Big Data` (**€127,722**, n=79), `Deep Learning` (**€118,742**, n=45), and `Cloud` (**€112,776**, n=146). This indicates that geography and company tier outweigh raw tool-count effects.
+
+### Work Model Compensation by HQ Region
+![Work Model by HQ Region](outputs/04_salary_work_model_by_hq.png)
+
+### Senior-Level Median Salary by Skill Stack
+![Senior Skill Stack Salary](outputs/05_salary_by_skill_stack_senior.png)
+
 ## Project Structure
 ```text
 ds-job-market-analysis/
